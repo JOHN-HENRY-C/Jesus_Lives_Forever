@@ -1,0 +1,47 @@
+/********************************/
+/*          Page Header         */
+/********************************/
+.page-header{background-image:url(../images/facultystaff_header1.jpg);background-position: bottom center;background-repeat: no-repeat;background-size: cover;background:linear-gradient(0deg,#dd5d5d 0%,#c64747 100%);border-radius: 0 0 0 120px;padding:0;margin:0 0 20px 0;position:relative;padding:40px 0 20px;background: #3F51B5;}
+.page-header .overlay-header1{position:absolute;top:0;left:0;right:0;bottom:0;background:rgb(0, 0, 0,.5)}
+.page-header .page-title{color: #fff;font-size: 22px;padding: 10px 24px;}
+.page-header p{color:#fff;}
+.breadcrumb{font-size:11px;letter-spacing:2px;color:#b20838;background:transparent;display: inline-flex;}
+.breadcrumb a,.breadcrumb-item.active{color:#fff}
+.breadcrumb a:hover,.breadcrumb .bread-current:hover,.breadcrumb-item.active:hover{color:#fff}
+.breadcrumb-item+.breadcrumb-item::before{color:#fff;}
+@media (max-width:768px){.page-header{padding:140px 0 50px;}
+}
+@media (max-width:767px){.page-header{padding:10px 0 10px;}
+.page-header .page-title{font-size:24px;}
+}
+
+/********************************/
+/*          Inner Page          */
+/********************************/
+.content{background:#fff;margin:20px auto;min-height: 500px;}
+.content p, .content li{font-size:14px;letter-spacing:1px; color:#666;}
+.content ul{ margin-left:20px;list-style-position:inside;}
+
+
+
+
+.subnav-collapse{background:#e6ebed;}
+.subnav-collapse ul>li>a{padding:3px 10px;margin-bottom:2px;color: #000;}
+.subnav-collapse ul>li.active a{background-color:#f4f4f4;color:#4d7e9a;}
+.subnav-collapse .navbar-nav>li{width:100%;}
+.subnav-collapse .navbar-nav>li ul{margin-left:10px;padding-left:10px;}
+.subnav-collapse .navbar-nav>li ul>li{list-style:circle;margin-left:10px;}
+.subnav-collapse .navbar-nav>li ul>li>a{padding-left:0;width:100%;display:inline-block;}
+.subnav-collapse .navbar-nav>li ul>li>a:focus, .subnav-collapse .navbar-nav>li ul>li>a:hover{text-decoration:none;background-color:#eee;}
+.subnav-collapse .navbar-nav>li li ul>li{list-style:disc}
+
+@media (max-width:768px){
+.subnav-collapse .navbar-header{background-color:#fff;border-radius:4px;color:#4d7e9a; width:100%}
+.subnav-collapse .navbar-header .navbar-toggler{text-align:left;width:100%;padding:3px 8px 2px;margin:0;background-color:#4d7e9a;color:#fff;}
+.subnav-collapse .navbar-header .navbar-toggler i{padding:2px 7px 0 0;font-size:14px;float:left;}
+.subnav-collapse ul{margin-bottom:0;padding-left:0;list-style:none;}
+}
+
+@media screen and (min-width: 768px){
+.navbar-expand-md .navbar-nav{display:block !important}
+}

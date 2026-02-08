@@ -1,0 +1,125 @@
+
+/*--------------------------------------------------
+    [3. Flash]
+----------------------------------------------------*/
+.flash-section{}
+
+
+/*--------------------------------------------------
+    [1. page section]
+----------------------------------------------------*/
+.page-section-1{position:relative;background:#f6f6f6;padding:50px 0;}
+.page-section-1 ul{padding:0}
+.page-section-1 h3{color:#000;text-align:center;font-size: 22px;}
+.page-section-1:before{content:"";position:absolute;background:url(../images/content-shadow.png);height:37px;top:0;width:100%;z-index:1;}
+.page-section-1 .video-section .video-link {position:absolute;top:0;left:0;display:inline-block;width:100%;height:100%;z-index:2;bottom:0;right:0;}
+.page-section-1 .video-section .video-bg {position:absolute;width:100%;top:0;left:0;height:475px;padding-top:65px;margin-bottom:0;background-size:cover !important;-webkit-transition:all 0.4s;-moz-transition:all 0.4s;transition:all 0.4s;z-index:1;}
+.page-section-1 .video-section .video-title {position:absolute;bottom:0;clear:both;padding:20px;background-image:-webkit-linear-gradient(transparent 0, rgba(0, 0, 0, .9) 100%);background-image:linear-gradient(transparent 0, rgba(0, 0, 0, .9) 100%);display:flex;width:100%;flex-direction:row;}
+.page-section-1 .video-section .video-title a.video-play{color:#fff;font-weight:500;letter-spacing:1px;font-size:24px;}
+.page-section-1 .video-section .video-title a{color:#fff;}
+.page-section-1 .video-section .video-title .video-icon{display:block;width:56px;}
+.page-section-1 .video-section .video-title .video-icon i {position:absolute;top:18px;background:#252525;height:48px;width:52px;padding-top:12px;text-align:center;border-radius:4px;font-size:24px;color:#B79670;left:auto;margin-left:auto;}
+.page-section-1 .video-wrap {width:100%;height:auto;padding-top:65px;position:relative;z-index:0;}
+.page-section-1 .fluid-width-video-wrapper iframe, .page-section-1 .fluid-width-video-wrapper object, .page-section-1 .fluid-width-video-wrapper embed {position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+.page-section-1 .video-section-list{height:475px;overflow-y:auto;}
+.page-section-1 .video-section-list::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 6px rgba(0,0,0,0.3);background-color:#f5f5f5}
+.page-section-1 .video-section-list::-webkit-scrollbar{width:6px;background-color:#f5f5f5}
+.page-section-1 .video-section-list::-webkit-scrollbar-thumb{background-color:#999}
+
+.page-section-1 .video-section-list ul li{margin-bottom:10px;border-bottom:1px solid #3a3a3a;padding-bottom:7px;position:relative;display:flex;}
+.page-section-1 .video-section-list ul li:last-child{margin-bottom:0;border-bottom:0;}
+.page-section-1 .video-sect-back-mini {height: 80px;width: 125px;position: relative;margin-right: 10px;}
+.page-section-1 .video-section-title-mini{width: 130px;}
+.page-section-1 .video-sect-back-mini a {display:inline-block;width:100%;height:100%;}
+.page-section-1 .video-sect-back-mini .video-title-icon i {position:absolute;top:26px;left:50%;margin-left:-19px;background:#252525;height:37px;width:37px;padding-top:7px;text-align:center;border-radius:4px;font-size:24px;color:#B79670;border-radius:50%;}
+.page-section-1 .video-section-title-mini a{color:#000;font-weight:500;font-size:14px;}
+.page-section-1 .video-section-more {margin-top:30px;width:100%;border-top: 1px solid rgb(162 162 162 / 0.5);border-bottom: 1px solid rgb(162 162 162 / 0.5);text-align:center;padding:10px 0;}
+.page-section-1 .title-read-more h6 {letter-spacing:0.170em;font-size:12px;color:#000;font-weight:500;margin: 5px;}
+.page-section-1 .video-section-more a {width:100%;height:100%;display:inline-block;color:#000;}
+.page-section-1 .card-header{vertical-align:middle;color:#000;font-size:24px;}
+.page-section-1 .card-header{background:#989482}
+.page-section-1 .card:nth-child(even) .card-header{background:#8F993E}
+@media only screen and (max-width:1024px){
+}
+
+@media screen and (max-width:767px){
+}
+
+
+/*--------------------------------------------------
+    [2. page section]
+----------------------------------------------------*/
+.page-section-2{position:relative;background:#dfdfdf;padding:50px 0;}
+.page-section-2 ul{padding:0}
+.page-section-2 h3{color:#000;text-align:center;}
+.page-section-2:before{content:"";position:absolute;background:url(../images/content-shadow.png);height:37px;top:0;width:100%;z-index:1;}
+.page-section-2 .text-section .text-link {position:absolute;top:0;left:0;display:inline-block;width:100%;height:100%;z-index:2;bottom:0;right:0;}
+.page-section-2 .text-section .text-bg {position:relative;width:100%;top:0;left:0;height:300px;padding-top:65px;margin-bottom:0;background-size:cover !important;-webkit-transition:all 0.4s;-moz-transition:all 0.4s;transition:all 0.4s;z-index:1;}
+.page-section-2 .text-section .text-bg1 {position:relative;width:100%;top:0;left:0;height:300px;padding-top:65px;margin-bottom:0;background-size:cover !important;-webkit-transition:all 0.4s;-moz-transition:all 0.4s;transition:all 0.4s;z-index:1;}
+.page-section-2 .text-section .text-title {position:relative;bottom:0;clear:both;padding:25px;padding-bottom:35px;background:#000;display:flex;width:100%;flex-direction:row;}
+.page-section-2 .text-section .text-title a.text-play{color:#fff;font-weight:500;letter-spacing:1px;font-size:24px;}
+.page-section-2 .text-section .text-title a{color:#fff;}
+.page-section-2 .text-section .text-title .text-icon{display:none;width:56px;}
+.page-section-2 .text-section .text-title .text-icon i {position:absolute;top:18px;background:#252525;height:48px;width:52px;padding-top:12px;text-align:center;border-radius:4px;font-size:24px;color:#B79670;left:auto;margin-left:auto;}
+.page-section-2 .text-wrap {width:100%;height:auto;padding-top:65px;position:relative;z-index:0;display: none;}
+.page-section-2 .fluid-width-text-wrapper iframe, .page-section-2 .fluid-width-text-wrapper object, .page-section-2 .fluid-width-text-wrapper embed {position:absolute;top:0;left:0;width:100%;height:100%;border:0;}
+.page-section-2 .text-section-list{height:350px;overflow-y:auto;}
+.page-section-2 .text-section-list::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 6px rgba(0,0,0,0.3);background-color:#f5f5f5}
+.page-section-2 .text-section-list::-webkit-scrollbar{width:6px;background-color:#f5f5f5}
+.page-section-2 .text-section-list::-webkit-scrollbar-thumb{background-color:#999}
+
+.page-section-2 .text-section-list ul li{margin-bottom:10px;border-bottom:1px solid #3a3a3a;padding-bottom:7px;position:relative;display:flex;}
+.page-section-2 .text-section-list ul li:last-child{margin-bottom:0;border-bottom:0;}
+.page-section-2 .text-sect-back-mini {height: 80px;width: 125px;position: relative;margin-right: 10px;    display: none;}
+.page-section-2 .text-section-title-mini{width: 100%;}
+.page-section-2 .text-sect-back-mini a {display:inline-block;width:100%;height:100%;}
+.page-section-2 .text-sect-back-mini .text-title-icon i {position:absolute;top:26px;left:50%;margin-left:-19px;background:#252525;height:37px;width:37px;padding-top:7px;text-align:center;border-radius:4px;font-size:24px;color:#B79670;border-radius:50%;}
+.page-section-2 .text-section-title-mini a{color:#000;font-weight:500;font-size:14px;}
+.page-section-2 .text-section-more {margin-top:0px;width:100%;border-top: 1px solid rgb(162 162 162 / 0.5);border-bottom: 1px solid rgb(162 162 162 / 0.5);text-align:center;padding:10px 0;}
+.page-section-2 .title-read-more h6 {letter-spacing:0.170em;font-size:12px;color:#000;font-weight:500;margin: 5px;}
+.page-section-2 .text-section-more a {width:100%;height:100%;display:inline-block;color:#000;}
+.page-section-2 .card-header{vertical-align:middle;color:#000;font-size:24px;}
+.page-section-2 .card-header{background:#989482}
+.page-section-2 .card:nth-child(even) .card-header{background:#8F993E}
+@media only screen and (max-width:1024px){
+}
+
+@media screen and (max-width:767px){
+}
+
+/*--------------------------------------------------
+    [3. page section]
+----------------------------------------------------*/
+.page-section-3{background-color:#fff;position:relative;padding:150px 0 0}
+.page-section-3:after,.page-section-3:before{content:"";display:block;width:100%;z-index:0;position:absolute;left:0;right:0;background-repeat:no-repeat;background-size:cover;background-position:center center;}
+.page-section-3:before{top:0;height:150px;background:url(../images/angle-bg-2.svg) #214876;background-position:right -32px;}
+/*.page-section-3:after{bottom:0;height:140px;background-image:url(../images/angle-bg-1.svg);transform:rotate(3deg);}*/
+.page-section-3 h2{color:#989482;}
+.page-section-3 a{padding:5px 18px;color:#8F993E;font-size:14px;line-height:18px; text-decoration:none;text-transform:uppercase;font-weight:700;border:1px solid #8F993E;}
+.page-section-3 a:hover{color:#ffffff;background-color:#8F993E;}
+
+
+/*--------------------------------------------------
+    [4. page section]
+----------------------------------------------------*/
+.page-section-4{position:relative; overflow:hidden}
+.comp-registration{background:#a91509;background-size:contain;padding-bottom:30px;padding-top:30px;color:#d4dde6;text-align:center;}
+.comp-registration h3{color:#fff}
+
+/*--------------------------------------------------
+    [5. page section]
+----------------------------------------------------*/
+.page-section-5{position:relative; padding:50px 0; background:url(../images/angle-bg.svg) no-repeat left}
+.page-section-5 .carousel-item h5{position:relative; padding:20px 0; margin-bottom:20px;}
+.page-section-5 .carousel-item h5:after{content:"";display:block;width:100%;height:1px;position:absolute;left:0;bottom:0;background:#0075c1;background:linear-gradient(to right, #0075c1 0%, #fff 48%, #fff 100%);}.page-section-5 .carousel-inner{margin-bottom:30px;}.page-section-5 .carousel-control-next, .page-section-5 .carousel-control-prev{top:auto;bottom:-60px;width:50px;height:50px;background:#900;color:#fff;text-align:center;opacity:.8;transition:opacity .15s ease;}.page-section-5 .carousel-control-prev{left:45%;}.page-section-5 .carousel-control-next{right:45%;}@media (max-width:767px){.page-section-5 .carousel-control-next {right:34%;}.page-section-5 .carousel-control-prev {left:34%;}}
+
+@media only screen and (max-width:1024px){
+}
+
+@media screen and (max-width:767px){
+    .page-section-1 .video-section .video-bg { width: auto; }
+}
+@media only screen and (max-width:480px) {
+    .page-section-1 .video-section .video-bg { width: auto; }
+    .videoown { width: 100%;height: 100%;}
+}

@@ -1,0 +1,175 @@
+#set link auto on
+Options +FollowSymLinks -MultiViews
+DirectoryIndex index.php
+DirectoryIndex index.html
+Options -Indexes
+RewriteEngine on
+
+RewriteRule ^(admin)($|/) - [L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !(\.[a-zA-Z0-9]{1,5}|/)$
+
+#RewriteCond %{HTTPS} !on
+#RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
+
+RewriteRule (.*)$ https://jesuslivesforever.org/beta/admin/$1/ [R=301,L]
+
+ErrorDocument 403 https://jesuslivesforever.org/beta/admin/403.html
+ErrorDocument 404 https://jesuslivesforever.org/beta/admin/index
+ErrorDocument 401 https://jesuslivesforever.org/beta/admin/401.html
+ErrorDocument 500 https://jesuslivesforever.org/beta/admin/500.html
+ErrorDocument 503 https://jesuslivesforever.org/beta/admin/503.html
+
+RewriteRule ^403.html$ 403.php [L]
+RewriteRule ^404.html$ 404.php [L]
+RewriteRule ^401.html$ 401.php [L]
+RewriteRule ^500.html$ 500.php [L]
+RewriteRule ^503.html$ 503.php [L]
+
+
+RewriteRule ^login/$ login.php [QSA,L] 
+RewriteRule ^logout/$ logout.php [QSA,L] 
+RewriteRule ^index/$ index.php [QSA,L] 
+RewriteRule ^register/$ register1.php [QSA,L] 
+RewriteRule ^dashboard/$ dashboard.php [QSA,L] 
+RewriteRule ^profile/$ profile.php [QSA,L] 
+
+RewriteRule ^videocategory/$ videocategory.php [QSA,L]
+RewriteRule ^videocategory/([^/]*)/$ videocategory.php?videocategory_id=$1 [QSA,L] 
+
+RewriteRule ^childrencategory/$ childrencategory.php [QSA,L]
+RewriteRule ^childrencategory/([^/]*)/$ childrencategory.php?childrencategory_id=$1 [QSA,L] 
+
+RewriteRule ^printingcategory/$ printingcategory.php [QSA,L]
+RewriteRule ^printingcategory/([^/]*)/$ printingcategory.php?printingcategory_id=$1 [QSA,L] 
+
+RewriteRule ^printingsubcategory/$ printingsubcategory.php [QSA,L]
+RewriteRule ^printingsubcategory/([^/]*)/$ printingsubcategory.php?printingsubcategory_id=$1 [QSA,L] 
+
+RewriteRule ^testimonyimage/([^/]*)/$ testimonyimage.php?testimonyimage_id=$1 [QSA,L] 
+RewriteRule ^testimony/([^/]*)/$ testimony.php?testimony_id=$1 [QSA,L] 
+RewriteRule ^testimony/$ testimony.php [QSA,L]
+RewriteRule ^testimonylist/$ testimonylist.php [QSA,L]
+
+RewriteRule ^childrenlist/([^/]*)/$ childrenlist.php?childrencategory_id=$1 [QSA,L] 
+RewriteRule ^children/([^/]*)/$ children.php?childrencategory_id=$1 [QSA,L] 
+RewriteRule ^children/([^/]*)/([^/]*)/$ children.php?childrencategory_id=$1&childrenlist_id=$2 [QSA,L]
+
+RewriteRule ^videolist/([^/]*)/$ videolist.php?videocategory_id=$1 [QSA,L]
+RewriteRule ^videoadd/([^/]*)/$ videoadd.php?videocategory_id=$1 [QSA,L]
+RewriteRule ^videoadd/$ videoadd.php [QSA,L]
+RewriteRule ^videoadd/([^/]*)/([^/]*)/$ videoadd.php?videocategory_id=$1&lid=$2 [QSA,L]
+RewriteRule ^videolist/$ videolist.php [QSA,L]
+
+RewriteRule ^biblestudylist/$ biblestudylist.php [QSA,L]
+RewriteRule ^biblestudy/$ biblestudy.php [QSA,L]
+RewriteRule ^biblestudy/([^/]*)/$ biblestudy.php?biblestudy_id=$1 [QSA,L] 
+
+RewriteRule ^printinglist/$ printinglist.php [QSA,L]
+RewriteRule ^printing/$ printing.php [QSA,L]
+RewriteRule ^printing/([^/]*)/$ printing.php?printing_id=$1 [QSA,L] 
+
+RewriteRule ^churchlist/$ churchlist.php [QSA,L]
+RewriteRule ^church/$ church.php [QSA,L]
+RewriteRule ^church/([^/]*)/$ church.php?church_id=$1 [QSA,L]
+RewriteRule ^ministry/([^/]*)/$ ministry.php?ministry_id=$1 [QSA,L]
+
+RewriteRule ^literaturelist/$ literaturelist.php [QSA,L]
+RewriteRule ^literature/$ literature.php [QSA,L]
+RewriteRule ^literature/([^/]*)/$ literature.php?literature_id=$1 [QSA,L]
+
+RewriteRule ^admission-form/$ admission-form.php [QSA,L]
+RewriteRule ^admission-form/([^/]*)/$ admission-form.php?tid=$1 [QSA,L] 
+
+RewriteRule ^academic-calendar/$ academic-calendar.php [QSA,L]
+RewriteRule ^academic-calendar/([^/]*)/$ academic-calendar.php?tid=$1 [QSA,L] 
+
+RewriteRule ^fee-structure/([^/]*)/$ fee-structure.php?lid=$1 [QSA,L] 
+
+RewriteRule ^question-bank/$ question-bank.php [QSA,L]
+RewriteRule ^question-bank/([^/]*)/$ question-bank.php?tid=$1 [QSA,L] 
+
+RewriteRule ^examination/$ examination.php [QSA,L]
+RewriteRule ^examination/([^/]*)/$ examination.php?tid=$1 [QSA,L] 
+
+RewriteRule ^results/$ results.php [QSA,L]
+RewriteRule ^results/([^/]*)/$ results.php?tid=$1 [QSA,L] 
+
+
+RewriteRule ^academiccalandar/$ academiccalandar.php [QSA,L]
+RewriteRule ^academiccalandar/([^/]*)/$ academiccalandar.php?lid=$1 [QSA,L]
+RewriteRule ^academiccalandarlist/$ academiccalandarlist.php [QSA,L]
+
+RewriteRule ^dailyassembly/$ dailyassembly.php [QSA,L]
+RewriteRule ^dailyassembly/([^/]*)/$ dailyassembly.php?lid=$1 [QSA,L]
+RewriteRule ^dailyassemblylist/$ dailyassemblylist.php [QSA,L]
+
+RewriteRule ^awards/$ awards.php [QSA,L]
+RewriteRule ^awards/([^/]*)/$ awards.php?lid=$1 [QSA,L]
+RewriteRule ^awardslist/$ awardslist.php [QSA,L]
+
+RewriteRule ^campusupdates/$ campusupdates.php [QSA,L]
+RewriteRule ^campusupdates/([^/]*)/$ campusupdates.php?lid=$1 [QSA,L]
+RewriteRule ^campusupdateslist/$ campusupdateslist.php [QSA,L]
+
+RewriteRule ^upcomingevents/$ upcomingevents.php [QSA,L]
+RewriteRule ^upcomingevents/([^/]*)/$ upcomingevents.php?lid=$1 [QSA,L]
+RewriteRule ^upcomingeventslist/$ upcomingeventslist.php [QSA,L]
+
+RewriteRule ^dailyreading/$ dailyreading.php [QSA,L]
+RewriteRule ^dailyreading/([^/]*)/$ dailyreading.php?lid=$1 [QSA,L]
+RewriteRule ^dailyreadinglist/$ dailyreadinglist.php [QSA,L]
+
+RewriteRule ^latestupdates/$ latestupdates.php [QSA,L]
+RewriteRule ^latestupdates/([^/]*)/$ latestupdates.php?lid=$1 [QSA,L]
+RewriteRule ^latestupdateslist/$ latestupdateslist.php [QSA,L]
+
+RewriteRule ^newsletter/$ newsletter.php [QSA,L]
+RewriteRule ^newsletter/([^/]*)/$ newsletter.php?lid=$1 [QSA,L]
+RewriteRule ^newsletterlist/$ newsletterlist.php [QSA,L]
+
+RewriteRule ^gallery/$ gallery.php [QSA,L]
+RewriteRule ^gallery/([^/]*)/$ gallery.php?lid=$1 [QSA,L]
+RewriteRule ^gallerylist/$ gallerylist.php [QSA,L]
+
+RewriteRule ^videoadd/$ videoadd.php [QSA,L]
+RewriteRule ^videoadd/([^/]*)/$ videoadd.php?lid=$1 [QSA,L]
+RewriteRule ^videolist/$ videolist.php [QSA,L]
+
+RewriteRule ^testimony/$ testimony.php [QSA,L]
+RewriteRule ^testimony/([^/]*)/$ testimony.php?tid=$1 [QSA,L] 
+
+RewriteRule ^sermon/$ sermon.php [QSA,L]
+RewriteRule ^sermon/([^/]*)/$ sermon.php?tid=$1 [QSA,L] 
+
+RewriteRule ^video/$ video.php [QSA,L]
+RewriteRule ^video/([^/]*)/$ video.php?tid=$1 [QSA,L] 
+
+RewriteRule ^publicationview/$ publicationview.php [QSA,L]
+RewriteRule ^publicationview/([^/]*)/$ publicationview.php?pid=$1 [QSA,L]
+RewriteRule ^publicationviewlist/$ publicationviewlist.php [QSA,L]
+
+RewriteRule ^prayer-request/$ prayer-request.php [QSA,L]
+
+RewriteRule ^adddailyreading/$ adddailyreading.php [QSA,L]
+RewriteRule ^adddailyreading/([^/]*)/$ adddailyreading.php?did=$1 [QSA,L] 
+
+RewriteRule ^dailyreading/$ dailyreading.php [QSA,L]
+RewriteRule ^dailyreading/([^/]*)/$ dailyreading.php?did=$1 [QSA,L]
+RewriteRule ^dailyreadinglist/$ dailyreadinglist.php [QSA,L]
+
+
+
+
+
+AddType text/css cssgz
+
+AddType text/javascript jsgz
+
+AddEncoding x-gzip .cssgz .jsgz
+
+# for all files in min directory
+
+FileETag None
