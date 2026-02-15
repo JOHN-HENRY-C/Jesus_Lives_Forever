@@ -72,18 +72,18 @@ function login()
 	return false;	
 }
 function displogin(msg)
-{   
+{
 	//alert('ass'); return false;
 	var s=bars(100);
-	if(s)	
+	if(s)
 	{
 		if(msg==1)
 		{
-			window.location.href="<?php echo URL ?>dashboard";
+			window.location.href="<?php echo URL ?>dashboard/";
 			$("#loginbtn").val("Success");
 		}
 		else
-		{			
+		{
 			$("#myProgress").hide();
 			$("#msgalert").html('<code>Login Failed..!</code>');
 		}

@@ -45,7 +45,7 @@
                    </div>
                 </div>
             </div>
-			<button type="submit" name="feedback" class="btn btn-default" -onclick="return productsubmitlist()" style="background-color: #e6ebed;">Send message</button>
+			<button type="submit" name="feedback" class="btn btn-default" onclick="return productsubmitlist()" style="background-color: #e6ebed;">Send message</button>
 			<script>			
 			    function isNumberKey(evt){
                     var charCode = (evt.which) ? evt.which : evt.keyCode
@@ -114,8 +114,8 @@
 									$subject = "Testimony from ".$name."";			
 									$fromname1='Jesus Lives Forever';
 									$from1='no-reply@jesuslivesforever.org';
-									$headers  = 'MIME-Version: 1.0' . "\r\n"; 
-									$headers .= 'Content-type: text/html; charset=iso-8859-1' . "\r\n"; 
+									$headers  = 'MIME-Version: 1.0' . "\r\n";
+									$headers .= 'Content-type: text/html; charset=utf-8' . "\r\n";
 									$headers .='From: '.$fromname1.' <'.$email.'>'. "\r\n";
 									//$headers .='From: '.$fromname1.' <'.$from1.'>'. "\r\n";
 									$headers .= 'Cc: rajesh@dailybreadinc.com' . "\r\n";

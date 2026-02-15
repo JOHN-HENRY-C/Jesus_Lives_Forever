@@ -8,4 +8,5 @@
    
    mysqli_select_db($conn,"scripture-union");
    //mysqli_select_db($conn,"webin98g_scripture");
+   mysqli_set_charset($conn, "utf8mb4");
 ?>

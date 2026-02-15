@@ -14,13 +14,13 @@ RewriteCond %{REQUEST_URI} !(\.[a-zA-Z0-9]{1,5}|/)$
 #RewriteCond %{HTTPS} !on
 #RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
 
-RewriteRule (.*)$ https://jesuslivesforever.org/beta/admin/$1/ [R=301,L]
+# RewriteRule (.*)$ https://jesuslivesforever.org/beta/admin/$1/ [R=301,L]
 
-ErrorDocument 403 https://jesuslivesforever.org/beta/admin/403.html
-ErrorDocument 404 https://jesuslivesforever.org/beta/admin/index
-ErrorDocument 401 https://jesuslivesforever.org/beta/admin/401.html
-ErrorDocument 500 https://jesuslivesforever.org/beta/admin/500.html
-ErrorDocument 503 https://jesuslivesforever.org/beta/admin/503.html
+ErrorDocument 403 /admin/403.html
+ErrorDocument 404 /admin/index
+ErrorDocument 401 /admin/401.html
+ErrorDocument 500 /admin/500.html
+ErrorDocument 503 /admin/503.html
 
 RewriteRule ^403.html$ 403.php [L]
 RewriteRule ^404.html$ 404.php [L]

@@ -85,7 +85,7 @@
 			</div>
 
           </li>-->
-          <li class="nav-item"> <a class="nav-link px-2" href="printing-view.php?printingsubcategory_id=1">PRINTING</a> </li>
+          <li class="nav-item"> <a class="nav-link px-2" href="printing-view.php?printingsubcategory_id=1">eMagazine</a> </li>
           <li class="nav-item"> <a class="nav-link px-2" href="share-your-testimony.php">SHARE YOUR TESTIMONY</a> </li>
 		  <li class="nav-item"> <a class="nav-link px-2" href="support-us.php">SUPPORT US</a> </li>
           <li class="nav-item"> <a class="nav-link px-2" href="contact-us.php">CONTACT US</a> </li>

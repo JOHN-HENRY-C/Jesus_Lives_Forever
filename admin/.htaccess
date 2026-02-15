@@ -14,13 +14,11 @@ RewriteCond %{REQUEST_URI} !(\.[a-zA-Z0-9]{1,5}|/)$
 #RewriteCond %{HTTPS} !on
 #RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI}
 
-RewriteRule (.*)$ https://jesuslivesforever.org/admin/$1/ [R=301,L]
-
-ErrorDocument 403 https://jesuslivesforever.org/admin/403.html
-ErrorDocument 404 https://jesuslivesforever.org/admin/index
-ErrorDocument 401 https://jesuslivesforever.org/admin/401.html
-ErrorDocument 500 https://jesuslivesforever.org/admin/500.html
-ErrorDocument 503 https://jesuslivesforever.org/admin/503.html
+ErrorDocument 403 /admin/403.html
+ErrorDocument 404 /admin/index
+ErrorDocument 401 /admin/401.html
+ErrorDocument 500 /admin/500.html
+ErrorDocument 503 /admin/503.html
 
 RewriteRule ^403.html$ 403.php [L]
 RewriteRule ^404.html$ 404.php [L]
@@ -41,6 +39,13 @@ RewriteRule ^videocategory/([^/]*)/$ videocategory.php?videocategory_id=$1 [QSA,
 
 RewriteRule ^childrencategory/$ childrencategory.php [QSA,L]
 RewriteRule ^childrencategory/([^/]*)/$ childrencategory.php?childrencategory_id=$1 [QSA,L] 
+
+RewriteRule ^emagazine-list/$ emagazine-list.php [QSA,L]
+RewriteRule ^emagazine-list/([^/]*)/$ emagazine-list.php?$1 [QSA,L]
+RewriteRule ^emagazine/$ emagazine.php [QSA,L]
+RewriteRule ^emagazine$ emagazine.php [QSA,L]
+RewriteRule ^emagazine/([^/]*)/$ emagazine.php?id=$1 [QSA,L]
+RewriteRule ^emagazine/([^/]*)$ emagazine.php?id=$1 [QSA,L]
 
 RewriteRule ^printingcategory/$ printingcategory.php [QSA,L]
 RewriteRule ^printingcategory/([^/]*)/$ printingcategory.php?printingcategory_id=$1 [QSA,L] 

@@ -30,13 +30,12 @@
 					<li <?php if (($page == 'literature.php')||($page == 'literaturelist.php')) { ?>class="active"<?php } ?>><a href="<?php echo URL?>literaturelist/">Free Bible</a></li>
 				</ul>
 			</li>
-			<li <?php if (($page == 'printing.php')||($page == 'printinglist.php')||($page == 'printingcategory.php')||($page == 'printingsubcategory.php')){ ?>class="active"<?php } ?>>
-				<a href="#"><span class="nav-label"><i class="fa fa-hand-o-right"></i> Printing </span><span class="fa arrow"></span> </a>
+			<li <?php if (($page == 'emagazine.php')||($page == 'emagazine-list.php')){ ?>class="active"<?php } ?>>
+				<a href="#"><span class="nav-label"><i class="fa fa-hand-o-right"></i> eMagazine </span><span class="fa arrow"></span> </a>
 				<ul class="nav nav-second-level">
 					
-					<li <?php if (($page == 'printingcategory.php')||($page == 'printingcategory.php')||($page == 'printingcategory.php')) { ?>class="active"<?php } ?>><a href="<?php echo URL?>printingcategory/">Category</a></li>
-					<li <?php if (($page == 'printingsubcategory.php')||($page == 'printingsubcategory.php')||($page == 'printingsubcategory.php')) { ?>class="active"<?php } ?>><a href="<?php echo URL?>printingsubcategory/">Sub Category</a></li>
-				    <li <?php if (($page == 'printinglist.php')||($page == 'printing.php')) { ?>class="active"<?php } ?>><a href="<?php echo URL?>printinglist/">Upload Images</a></li>
+					<li <?php if ($page == 'emagazine-list.php') { ?>class="active"<?php } ?>><a href="<?php echo URL?>emagazine-list/">Magazine List</a></li>
+				    <li <?php if ($page == 'emagazine.php') { ?>class="active"<?php } ?>><a href="<?php echo URL?>emagazine/">Add Magazine</a></li>
 				</ul>
 			</li>
 			
