@@ -114,7 +114,6 @@
 				
 				// Remove any prefixes
 				$cleanPath = str_replace('../', '', $filePath);
-				$cleanPath = str_replace('uploads/magazines/', '', $cleanPath);
 				
 				// Check various possible locations
 				if(file_exists($basePath . 'admin/uploads/magazines/' . $cleanPath)) {
@@ -123,6 +122,8 @@
 					return 'uploads/magazines/' . $cleanPath;
 				} else if(file_exists($basePath . $cleanPath)) {
 					return $cleanPath;
+				} else if(file_exists('admin/' . $filePath)) {
+					return $filePath;
 				}
 				
 				return $filePath;
@@ -188,8 +189,8 @@
                         </div>
                         <div class="form-group">
                             <label>Upload PDF File</label>
-                            <input type="file" name="pdf_file" accept=".pdf" class="form-control" <?php echo (isset($_GET["id"]) && $_GET["id"]) ? '' : 'required'; ?>>
-                            <small class="form-text text-muted">Only PDF files are allowed. Maximum file size: 50MB</small>
+                            <input type="file" name="pdf_file" accept=".pdf,application/pdf" class="form-control" <?php echo (isset($_GET["id"]) && $_GET["id"]) ? '' : 'required'; ?>>
+                            <small class="form-text text-muted">Upload PDF file (Any size)</small>
                             <?php if(isset($res['pdf_file']) && $res['pdf_file']): 
                                 $pdf_display_path = getFilePath($res['pdf_file']);
                                 if($pdf_display_path):
@@ -200,7 +201,7 @@
                         <div class="form-group">
                             <label>Cover Image</label>
                             <input type="file" name="cover_image" accept="image/*" class="form-control" <?php echo (isset($_GET["id"]) && $_GET["id"]) ? '' : 'required'; ?>>
-                            <small class="form-text text-muted">Upload a cover image for the magazine (JPG, PNG)</small>
+                            <small class="form-text text-muted">Upload a cover image for the magazine (Any size, any image format)</small>
                             <?php if(isset($res['cover_image']) && $res['cover_image']): 
                                 $cover_display_path = getFilePath($res['cover_image']);
                                 if($cover_display_path):
@@ -234,14 +235,15 @@
             $year = str_replace("'", "", $_POST["year"]);
             $status = isset($_POST["status"]) ? $_POST["status"] : 1;
 
-            // Create uploads directory if it doesn't exist (relative to admin)
-            $upload_dir = "uploads/magazines/";
+            // Create uploads directory if it doesn't exist (in admin folder)
+            $upload_dir = dirname(__FILE__) . "/uploads/magazines/";
             if (!file_exists($upload_dir)) {
                 mkdir($upload_dir, 0777, true);
             }
 
             $pdf_file = '';
             $cover_image = '';
+            $upload_errors = array();
 
             // Get existing data for update case
             $existing_pdf = '';
@@ -255,70 +257,113 @@
             }
 
             // Handle PDF upload
-            if(isset($_FILES['pdf_file']) && $_FILES['pdf_file']['error'] == 0) {
-                $allowed_pdf = array('pdf');
-                $filename = $_FILES['pdf_file']['name'];
-                $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-                if(in_array($ext, $allowed_pdf)) {
-                    $pdf_filename = time() . '_magazine_' . uniqid() . '.' . $ext;
-                    $pdf_path = $upload_dir . $pdf_filename;
-                    if(move_uploaded_file($_FILES["pdf_file"]["tmp_name"], $pdf_path)) {
-                        $pdf_file = $pdf_path;
+            if(isset($_FILES['pdf_file']) && $_FILES['pdf_file']['error'] != UPLOAD_ERR_NO_FILE) {
+                if($_FILES['pdf_file']['error'] == UPLOAD_ERR_OK) {
+                    $allowed_pdf = array('pdf');
+                    $filename = $_FILES['pdf_file']['name'];
+                    $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+                    if(in_array($ext, $allowed_pdf)) {
+                        $pdf_filename = time() . '_magazine_' . uniqid() . '.' . $ext;
+                        $pdf_path = $upload_dir . $pdf_filename;
+                        $pdf_web_path = 'admin/uploads/magazines/' . $pdf_filename;
+                        if(move_uploaded_file($_FILES["pdf_file"]["tmp_name"], $pdf_path)) {
+                            $pdf_file = $pdf_web_path;
+                        } else {
+                            $upload_errors[] = "Failed to upload PDF file";
+                        }
+                    } else {
+                        $upload_errors[] = "Invalid PDF file format";
                     }
+                } else {
+                    $upload_errors[] = "PDF upload error code: " . $_FILES['pdf_file']['error'];
                 }
-            } else {
-                // Keep existing file if no new file uploaded
-                $pdf_file = $existing_pdf;
+            } else if(!isset($_GET["id"]) || $_GET["id"] == '') {
+                // New magazine requires PDF
+                if(!isset($_FILES['pdf_file']) || $_FILES['pdf_file']['error'] == UPLOAD_ERR_NO_FILE) {
+                    $upload_errors[] = "PDF file is required";
+                }
             }
 
             // Handle cover image upload
-            if(isset($_FILES['cover_image']) && $_FILES['cover_image']['error'] == 0) {
-                $allowed_images = array('jpg', 'jpeg', 'png', 'gif');
-                $filename = $_FILES['cover_image']['name'];
-                $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
-                if(in_array($ext, $allowed_images)) {
-                    $cover_filename = time() . '_cover_' . uniqid() . '.' . $ext;
-                    $cover_path = $upload_dir . $cover_filename;
-                    if(move_uploaded_file($_FILES["cover_image"]["tmp_name"], $cover_path)) {
-                        $cover_image = $cover_path;
+            if(isset($_FILES['cover_image']) && $_FILES['cover_image']['error'] != UPLOAD_ERR_NO_FILE) {
+                if($_FILES['cover_image']['error'] == UPLOAD_ERR_OK) {
+                    $allowed_images = array('jpg', 'jpeg', 'png', 'gif', 'webp');
+                    $filename = $_FILES['cover_image']['name'];
+                    $ext = strtolower(pathinfo($filename, PATHINFO_EXTENSION));
+                    if(in_array($ext, $allowed_images)) {
+                        $cover_filename = time() . '_cover_' . uniqid() . '.' . $ext;
+                        $cover_path = $upload_dir . $cover_filename;
+                        $cover_web_path = 'admin/uploads/magazines/' . $cover_filename;
+                        if(move_uploaded_file($_FILES["cover_image"]["tmp_name"], $cover_path)) {
+                            $cover_image = $cover_web_path;
+                        } else {
+                            $upload_errors[] = "Failed to upload cover image";
+                        }
+                    } else {
+                        $upload_errors[] = "Invalid cover image format";
                     }
+                } else {
+                    $upload_errors[] = "Cover image upload error code: " . $_FILES['cover_image']['error'];
                 }
-            } else {
-                // Keep existing file if no new file uploaded
+            } else if(!isset($_GET["id"]) || $_GET["id"] == '') {
+                // New magazine requires cover image
+                if(!isset($_FILES['cover_image']) || $_FILES['cover_image']['error'] == UPLOAD_ERR_NO_FILE) {
+                    $upload_errors[] = "Cover image is required";
+                }
+            }
+
+            // Keep existing files if no new file uploaded
+            if(empty($pdf_file) && !empty($existing_pdf)) {
+                $pdf_file = $existing_pdf;
+            }
+            if(empty($cover_image) && !empty($existing_cover)) {
                 $cover_image = $existing_cover;
             }
 
-            if(!isset($_GET["id"]) || $_GET["id"] == '') {
-                // Insert new magazine
-                $sql = "INSERT INTO magazines (title, language, month, year, pdf_file, cover_image, status) VALUES ('$title', '$language', '$month', '$year', '$pdf_file', '$cover_image', '$status')";
-                mysqli_query($conn, $sql);
-                $message = 'Magazine added successfully!';
-                $redirect = URL.'emagazine/';
-            } else {
-                // Update existing magazine
-                if(isset($_GET["id"]) && $_GET["id"] != '') {
-                    $sql = "UPDATE magazines SET title='$title', language='$language', month='$month', year='$year', pdf_file='$pdf_file', cover_image='$cover_image', status='$status' WHERE id='".$_GET["id"]."'";
+            // Only proceed if no errors
+            if(empty($upload_errors)) {
+                if(!isset($_GET["id"]) || $_GET["id"] == '') {
+                    // Insert new magazine
+                    $sql = "INSERT INTO magazines (title, language, month, year, pdf_file, cover_image, status) VALUES ('$title', '$language', '$month', '$year', '$pdf_file', '$cover_image', '$status')";
+                    mysqli_query($conn, $sql);
+                    $message = 'Magazine added successfully!';
+                    $redirect = URL.'emagazine-list/';
+                } else {
+                    // Update existing magazine
+                    if(isset($_GET["id"]) && $_GET["id"] != '') {
+                        $sql = "UPDATE magazines SET title='$title', language='$language', month='$month', year='$year', pdf_file='$pdf_file', cover_image='$cover_image', status='$status' WHERE id='".$_GET["id"]."'";
+                    }
+                    mysqli_query($conn, $sql);
+                    $message = 'Magazine updated successfully!';
+                    $redirect = URL.'emagazine-list/';
                 }
-                mysqli_query($conn, $sql);
-                $message = 'Magazine updated successfully!';
-                $redirect = URL.'emagazine-list/';
-            }
-            
-            // Output toast notification with redirect
-            ?>
-            <div class="toast-container">
-                <div class="toast">
-                    <span class="toast-icon">✓</span>
-                    <span class="toast-message"><?php echo $message; ?></span>
+                
+                // Output toast notification with redirect
+                ?>
+                <div class="toast-container">
+                    <div class="toast">
+                        <span class="toast-icon">✓</span>
+                        <span class="toast-message"><?php echo $message; ?></span>
+                    </div>
                 </div>
-            </div>
-            <script>
-                // Show toast and redirect after animation
-                setTimeout(function() {
-                    window.location.href = '<?php echo $redirect; ?>';
-                }, 3000);
-            </script>
-            <?php
+                <script>
+                    // Show toast and redirect after animation
+                    setTimeout(function() {
+                        window.location.href = '<?php echo $redirect; ?>';
+                    }, 3000);
+                </script>
+                <?php
+            } else {
+                // Display errors
+                ?>
+                <div class="toast-container">
+                    <div class="toast" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);">
+                        <span class="toast-icon">✗</span>
+                        <span class="toast-message"><?php echo implode(', ', $upload_errors); ?></span>
+                    </div>
+                </div>
+                <?php
+            }
         }
         ?>
     </div>

@@ -26,7 +26,7 @@ include("config.php");
 						<div class="row">						
 							<?php $awardslist=mysqli_num_rows(mysqli_query($conn, "select *from tbl_biblestudy "));	?>
 							<div class="col-md-3 col-lg-3 col-xs-12 dashboard-panel">
-								<a href="<?php echo URL ?>biblestudylist" class="color-black">
+								<a href="<?php echo URL ?>biblestudylist/" class="color-black">
 								<div class="hpanel">
 									<div class="panel-heading dashboard-headingtext primarycolor">
 										<span class="head-text">BIBLE STUDY</span>
@@ -39,12 +39,12 @@ include("config.php");
 								</div>
 								</a>
 							</div>
-							<?php $tbldailyassembly=mysqli_num_rows(mysqli_query($conn, "select *from tbl_printing "));	?>
+							<?php $tbldailyassembly=mysqli_num_rows(mysqli_query($conn, "select *from magazines "));	?>
 							<div class="col-md-3 col-lg-3 col-xs-12 dashboard-panel">
-								<a href="<?php echo URL ?>printinglist" class="color-black">
+								<a href="<?php echo URL ?>emagazine-list/" class="color-black">
 								<div class="hpanel">
 									<div class="panel-heading dashboard-headingtext primarycolor">
-										<span class="head-text">PRINTING</span>
+										<span class="head-text">MAGAZINES</span>
 										<span class="head-icon"><i class="fa fa-user fa-2x"></i></span>
 									</div>
 									<div class="panel-body text-center h-150" >
@@ -56,7 +56,7 @@ include("config.php");
 							</div>
 							<?php $campusupdates=mysqli_num_rows(mysqli_query($conn, "select *from tbl_church "));	?>
 							<div class="col-md-3 col-lg-3 col-xs-12 dashboard-panel">
-								<a href="<?php echo URL ?>churchlist" class="color-black">
+								<a href="<?php echo URL ?>churchlist/" class="color-black">
 								<div class="hpanel">
 									<div class="panel-heading dashboard-headingtext primarycolor">
 										<span class="head-text">CHURCH</span>
@@ -71,7 +71,7 @@ include("config.php");
 							</div>
 							<?php $upcomingevents=mysqli_num_rows(mysqli_query($conn, "select *from tbl_literature "));	?>
 							<div class="col-md-3 col-lg-3 col-xs-12 dashboard-panel">
-								<a href="<?php echo URL ?>literaturelist" class="color-black">
+								<a href="<?php echo URL ?>literaturelist/" class="color-black">
 								<div class="hpanel">
 									<div class="panel-heading dashboard-headingtext primarycolor">
 										<span class="head-text">LITERATURE</span>

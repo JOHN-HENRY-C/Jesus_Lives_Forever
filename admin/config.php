@@ -1,6 +1,13 @@
 <?php
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
+
+// Increase file upload limits for large files
+ini_set('upload_max_filesize', '100M');
+ini_set('post_max_size', '100M');
+ini_set('max_execution_time', '300');
+ini_set('max_input_time', '300');
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
